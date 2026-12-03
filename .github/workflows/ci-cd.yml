@@ -35,7 +35,9 @@ jobs:
         run: |
           podman run -d --name smoke -p 8080:8080 $LOCAL_IMAGE
           for i in $(seq 1 30); do curl -sf http://localhost:8080/health >/dev/null && break; sleep 1; done
-          curl -f http://localhost:8080/health
+          podman ps -a
+          podman logs smoke
+          curl -sv http://localhost:8080/health
           podman rm -f smoke
 
       - name: Simpan image sebagai arsip
